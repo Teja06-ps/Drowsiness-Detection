@@ -1,62 +1,121 @@
-# Drowsiness Detection OpenCV 😴 🚫 🚗
+# 🚗 Driver Drowsiness Detection System
 
-[![](https://img.shields.io/github/license/sourcerer-io/hall-of-fame.svg?colorB=ff0000)](https://github.com/akshaybahadur21/Drowsiness_Detection/blob/master/LICENSE.txt)  [![](https://img.shields.io/badge/Akshay-Bahadur-brightgreen.svg?colorB=ff0000)](https://akshaybahadur.com)
+A computer vision-based application that detects driver fatigue in real time and generates an audio alert when signs of drowsiness are identified. The system uses facial landmark detection and Eye Aspect Ratio (EAR) analysis to monitor eye movements and help improve road safety.
 
-This code can detect your eyes and alert when the user is drowsy.
+## 📌 Project Overview
 
-## Applications 🎯
-This can be used by riders who tend to drive for a longer period of time that may lead to accidents
+Driver fatigue is one of the major risks during long-distance driving. This project aims to reduce fatigue-related accidents by continuously monitoring the driver's eyes through a webcam. When prolonged eye closure is detected, the system triggers an alarm to alert the driver.
 
-### Code Requirements 🦄
-The example code is in Python ([version 2.7](https://www.python.org/download/releases/2.7/) or higher will work). 
+## ✨ Features
 
-### Dependencies
+- Real-time face and eye detection.
+- Facial landmark detection using dlib.
+- Eye Aspect Ratio (EAR) calculation.
+- Detection of prolonged eye closure.
+- Automatic audio alert when drowsiness is detected.
+- Webcam-based monitoring.
 
-1) import cv2
-2) import imutils
-3) import dlib
-4) import scipy
+## 🛠️ Technologies Used
 
+- Python
+- OpenCV
+- Dlib
+- Imutils
+- SciPy
 
-### Description 📌
+## ⚙️ Working Principle
 
-A computer vision system that can automatically detect driver drowsiness in a real-time video stream and then play an alarm if the driver appears to be drowsy.
+1. Capture live video using a webcam.
+2. Detect the driver's face in each frame.
+3. Identify 68 facial landmarks using dlib.
+4. Extract six landmark coordinates for each eye.
+5. Calculate the Eye Aspect Ratio (EAR).
+6. Monitor eye closure over consecutive frames.
+7. Trigger an audio alarm when the EAR remains below the threshold.
 
-### Algorithm 👨‍🔬
+## 🧠 Eye Aspect Ratio (EAR)
 
-Each eye is represented by 6 (x, y)-coordinates, starting at the left-corner of the eye (as if you were looking at the person), and then working clockwise around the eye.
+The Eye Aspect Ratio is used to measure whether the eyes are open or closed.
 
-It checks 20 consecutive frames and if the Eye Aspect ratio is less than 0.25, Alert is generated.
+The formula is:
 
-<img src="https://github.com/akshaybahadur21/Drowsiness_Detection/blob/master/assets/eye1.jpg">
+EAR = (||p2-p6|| + ||p3-p5||) / (2 × ||p1-p4||)
 
+When the EAR falls below the threshold of 0.25 for 20 consecutive frames, the system identifies possible drowsiness and generates an alert.
 
-#### Relationship
+## 📂 Project Structure
 
-<img src="https://github.com/akshaybahadur21/Drowsiness_Detection/blob/master/assets/eye2.png">
-
-#### Summing up
-
-<img src="https://github.com/akshaybahadur21/Drowsiness_Detection/blob/master/assets/eye3.jpg">
-
-
-For more information, [see](https://www.pyimagesearch.com/2017/05/08/drowsiness-detection-opencv/)
-
-### Results 📊
-
-<img src="https://github.com/akshaybahadur21/BLOB/blob/master/drowsy.gif">
-
-
-### Execution 🐉
-To run the code, type `python Drowsiness_Detection.py`
-
+```text
+Drowsiness-Detection/
+│
+├── assets/
+│   ├── eye1.jpg
+│   ├── eye2.png
+│   └── eye3.jpg
+│
+├── models/
+│   └── shape_predictor_68_face_landmarks.dat
+│
+├── Drowsiness_Detection.py
+├── dd.py
+├── sdd.python.py
+├── README.md
+└── LICENSE.txt
 ```
+
+Note: Download the facial landmark model separately and place it inside the `models` folder.
+
+## 📦 Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Teja06-ps/Drowsiness-Detection.git
+cd Drowsiness-Detection
+```
+
+Install the required dependencies:
+
+```bash
+pip install opencv-python imutils scipy
+pip install dlib
+```
+
+Download the dlib facial landmark model:
+
+[Download Shape Predictor 68 Face Landmarks](https://github.com/davisking/dlib-models)
+
+Extract the model and place `shape_predictor_68_face_landmarks.dat` inside the `models` directory.
+
+## ▶️ Execution
+
+Run the following command:
+
+```bash
 python Drowsiness_Detection.py
 ```
 
-###### Made with ❤️ and 🦙 by Akshay Bahadur
+Make sure your webcam is connected and accessible.
 
-## References 🔱
- 
- -   Adrian Rosebrock, [PyImageSearch Blog](https://www.pyimagesearch.com/2017/05/08/drowsiness-detection-opencv/)
+## 🎯 Applications
 
+- Driver fatigue monitoring systems.
+- Long-distance vehicle safety.
+- Intelligent transportation systems.
+- Real-time driver assistance applications.
+
+## 🔮 Future Enhancements
+
+- Integration with vehicle monitoring systems.
+- Yawning detection for improved fatigue analysis.
+- Mobile-based driver monitoring.
+- Advanced deep learning-based fatigue prediction.
+
+## 📚 References
+
+- [PyImageSearch – Drowsiness Detection with OpenCV](https://www.pyimagesearch.com/2017/05/08/drowsiness-detection-opencv/)
+- [Dlib – Facial Landmark Detection](http://dlib.net/)
+
+---
+
+Developed using Python, OpenCV and Computer Vision ❤️
