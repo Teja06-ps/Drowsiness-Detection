@@ -45,3 +45,6 @@ $RECYCLE.BIN/
 Network Trash Folder
 Temporary Items
 .apdisk
+
+models/shape_predictor_68_face_landmarks.dat
+*.whl
